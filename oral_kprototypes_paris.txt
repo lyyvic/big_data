@@ -1,0 +1,30 @@
+TEXTE ORAL — K-PROTOTYPES À PARIS
+Durée estimée : environ 3 minutes
+
+DIAPOSITIVE 1 — Introduction
+
+Bonjour. Notre objectif est de regrouper les logements parisiens en profils comparables pour mieux comprendre leurs caractéristiques et orienter les conseils de rénovation. Notre jeu compte 845 535 logements, décrits par leur surface, leur période de construction, leur isolation, leur ventilation et leur chauffage. Comment les segmenter sans perdre la richesse de ces informations ?
+
+DIAPOSITIVE 2 — Pourquoi K-Prototypes plutôt que K-Means ?
+
+Nous avons choisi K-Prototypes car nos données sont mixtes : deux variables numériques, la surface et la hauteur sous plafond, et cinq variables catégorielles, comme l’époque de construction ou le type de chauffage.
+
+K-Means calcule des distances et des moyennes numériques ; il ne traite pas directement des catégories telles que « gaz » ou « électricité ». Les convertir en nombres risquerait de créer un ordre artificiel. Le one-hot encoding est possible, mais multiplie les colonnes et peut déséquilibrer les distances.
+
+K-Prototypes combine une distance numérique et une pénalité liée aux différences de catégories. Il est donc mieux adapté à nos données telles qu’elles sont.
+
+DIAPOSITIVE 3 — Mise en place
+
+Nous avons utilisé sept variables : deux numériques prétraitées — surface transformée en logarithme puis standardisée, hauteur standardisée — et cinq catégorielles, avec les valeurs absentes regroupées sous « non renseigné ».
+
+Le modèle est réglé sur cinq groupes et gamma égal à 1,6, avec initialisation Huang, trois essais et une graine fixe. Il est entraîné sur les 845 535 logements. Attention : cinq est un choix exploratoire, pas un optimum démontré.
+
+DIAPOSITIVE 4 — Résultats
+
+Les cinq groupes représentent respectivement 21,3 %, 9,2 %, 25,8 %, 21,4 % et 22,2 % des logements. Même le plus petit rassemble environ 78 000 biens.
+
+On observe des profils distincts. Le groupe 1, soit 9,2 %, est majoritairement ancien, avec une hauteur sous plafond élevée par rapport à la moyenne et un chauffage individuel au gaz. Le groupe 4, 22,2 %, est surtout construit entre 1948 et 1974, avec chauffage collectif et réseau de chaleur urbain. Le groupe 2, le plus grand, rassemble surtout de petits logements anciens chauffés individuellement à l’électricité. Les numéros identifient les groupes ; ils ne les classent pas.
+
+DIAPOSITIVE 5 — Conclusion et limites
+
+En conclusion, K-Prototypes crée des profils en tenant compte à la fois des mesures et des catégories, sans transformer artificiellement ces dernières en nombres. Ces profils peuvent guider les recommandations, mais ne prouvent pas à eux seuls l’efficacité d’une rénovation. La suite : comparer plusieurs valeurs de K, vérifier la stabilité des groupes et les relier aux indicateurs énergétiques.
